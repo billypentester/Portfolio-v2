@@ -11,7 +11,7 @@ import { buildMetadata, caseStudyNode, pageSchema } from '@/src/lib/seo'
 
 const PAGE = {
   title: 'Work and case studies',
-  description: 'Case studies from production ordering and loyalty platforms, including KFC Pakistan and Domino\'s Pakistan, plus Funds Grid, my own portfolio tracker, and earlier projects.',
+  description: 'Case studies from production ordering and loyalty platforms, including KFC Pakistan and Domino\'s Pakistan, plus Rupify, my own portfolio tracker, and earlier projects.',
   path: '/projects',
 }
 

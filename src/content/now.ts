@@ -5,12 +5,12 @@ import type { NowContent } from './types'
 export const now: NowContent = {
   building: [
     {
-      title: 'Funds Grid',
+      title: 'Rupify',
       description:
         'A portfolio tracker for PSX stocks, ETFs and Pakistani mutual funds, designed and built on my own outside client work.',
       status: 'In progress',
       stack: ['Next.js', 'NestJS', 'Prisma', 'MySQL'],
-      href: '/projects/funds-grid',
+      href: '/projects/rupify',
     },
   ],
   learning: [

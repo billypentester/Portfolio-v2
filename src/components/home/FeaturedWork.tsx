@@ -12,7 +12,7 @@ export default function FeaturedWork() {
       index="02"
       eyebrow="Selected work"
       title="Production platforms, and the parts I built."
-      lede="Ordering and loyalty platforms I work on at Simplex, and Funds Grid, a product I build on my own. Each case study covers the problem, what I built and what made it hard."
+      lede="Ordering and loyalty platforms I work on at Simplex, and Rupify, a product I build on my own. Each case study covers the problem, what I built and what made it hard."
       action={<ArrowLink href="/projects" tracking={{ name: 'cta_click', data: { cta: 'all-projects', location: 'work' } }}>All projects</ArrowLink>}
     >
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

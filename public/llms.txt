@@ -75,11 +75,15 @@ EMR aggregation/synchronisation across clinics.
 
 Independent work and current learning
 
-Funds Grid
+Rupify (formerly Funds Grid)
+
+Portfolio case study: https://billypentester.pk/projects/rupify Live
+product: https://rupify.billypentester.pk/
 
 -   Status: In progress.
--   A personal investment and portfolio-tracking application for
-    managing investments and portfolio information.
+-   A portfolio tracker for PSX stocks, ETFs and Pakistani mutual
+    funds: cost basis, profit and loss, filer-status tax, dividends,
+    KSE-100 and KMI-30 benchmarks, and an AI strategy prompt builder.
 -   This is an independent project, separate from client work.
 
 Agentic AI application development

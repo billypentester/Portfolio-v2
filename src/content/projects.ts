@@ -1,7 +1,7 @@
 import KFC from '@/assets/images/projects/kfc.webp'
 import Dominos from '@/assets/images/projects/dominos.webp'
 import CrustCulture from '@/assets/images/projects/crustculture.webp'
-import FundsGrid from '@/assets/images/projects/funds-grid.webp'
+import Rupify from '@/assets/images/projects/rupify.webp'
 import TutorHub from '@/assets/images/projects/tutorhub.webp'
 import DEX from '@/assets/images/projects/dex.webp'
 import CarPart from '@/assets/images/projects/carpart.webp'
@@ -129,16 +129,16 @@ export const projects: Project[] = [
   },
   {
     kind: 'personal',
-    slug: 'funds-grid',
-    title: 'Funds Grid',
-    summary: 'Portfolio tracker for PSX stocks, ETFs and Pakistani mutual funds: cost basis, profit and loss, tax, dividends and a KSE-100 benchmark in one view.',
+    slug: 'rupify',
+    title: 'Rupify',
+    summary: 'Portfolio tracker for PSX stocks, ETFs and Pakistani mutual funds: cost basis, profit and loss, tax, dividends, KSE-100 and KMI-30 benchmarks and an AI strategy brief in one view.',
     status: 'active',
     featured: true,
     stack: ['Next.js', 'NestJS', 'Prisma', 'MySQL', 'TanStack Query'],
-    cover: { src: FundsGrid, alt: 'Funds Grid landing page: every stock, fund and dividend in one clear view' },
-    links: { live: 'https://funds-frontend.vercel.app/' },
+    cover: { src: Rupify, alt: 'Rupify landing page: every stock, fund and dividend in one clear view' },
+    links: { live: 'https://rupify.billypentester.pk/' },
     caseStudy: {
-      context: 'Funds Grid is a multi-user portfolio tracker for Pakistani retail investors, covering PSX-listed stocks, ETFs and mutual funds. I designed and built it end to end on my own time: the Next.js frontend, the NestJS API and the data model behind them.',
+      context: 'Rupify (formerly Funds Grid) is a multi-user portfolio tracker for Pakistani retail investors, covering PSX-listed stocks, ETFs and mutual funds. I designed and built it end to end on my own time: the Next.js frontend, the NestJS API and the data model behind them.',
       problem: 'Investors who hold shares through a broker and mutual funds through several fund managers only ever see one statement at a time. None of them shows a combined cost basis, realised and unrealised profit, dividend income after withholding tax, or how the whole portfolio compares with the KSE-100.',
       role: 'Sole designer and engineer. I own the product, the frontend, the API, the database and the deployment.',
       responsibilities: [
@@ -162,8 +162,28 @@ export const projects: Project[] = [
           description: 'Announced payouts are matched to the shares each investor holds, then confirmed, snoozed or marked as not received.',
         },
         {
-          title: 'KSE-100 benchmark',
-          description: 'Time-weighted return, alpha, volatility and maximum drawdown against the KSE-100 for portfolios that hold stocks or ETFs.',
+          title: 'Benchmarks and analytics',
+          description: 'Time-weighted return, XIRR, alpha, volatility and maximum drawdown against the KSE-100 and KMI-30 for portfolios that hold stocks or ETFs.',
+        },
+        {
+          title: 'AI Investment Strategist',
+          description: 'Turns the investor\'s goals, horizon, risk tolerance and Shariah preference into a prompt for the AI assistant of their choice, without sending the portfolio to any AI service.',
+        },
+        {
+          title: 'Market overview and events',
+          description: 'KSE-100, KSE-30, KMI-30 and All Share index levels refresh every few minutes while the market is open, alongside financial results, board meetings and insider trades that can be filtered to companies the investor holds.',
+        },
+        {
+          title: 'Shariah-aware',
+          description: 'Holdings carry Shariah-compliance flags from market data, clearly labelled as not a certified screen.',
+        },
+        {
+          title: 'Excel import and export',
+          description: 'Existing trade history can be imported from a spreadsheet, and portfolio data exported back to Excel.',
+        },
+        {
+          title: 'Privacy mode',
+          description: 'One tap hides every rupee figure in the app, for checking a portfolio in public.',
         },
         {
           title: 'Admin console',
