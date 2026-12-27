@@ -169,11 +169,11 @@ The light values sit on `:root` and the dark values on `[data-theme="dark"]`, wi
 
 ## Resume
 
-The resume PDF is stored in Vercel Blob under the `resume/` prefix, not in `public/`. Every resume link points to `/resume`, which looks up the newest blob and redirects to it. The lookup is cached for an hour under the `resume` cache tag.
+The resume PDF is stored in Vercel Blob under the `portfolio/` prefix, not in `public/`. Every resume link points to `/resume`, which looks up the newest blob and redirects to it. The lookup is cached for an hour under the `portfolio` cache tag (`RESUME_CACHE_TAG`).
 
 `/resume` serves the resume chosen in [`/admin`](#admin) while that file exists, and otherwise the newest upload.
 
-To replace it, run `yarn resume:upload path/to/resume.pdf`. The script uploads the new file, then deletes the older ones. Add `--keep` to keep the older files so you can switch between them in `/admin` (a specific resume chosen there stays active until you pick the new one or "Newest upload"). The script runs outside Next.js and can't clear that cache, so for up to an hour `/resume` may still redirect to the deleted file. Use it for the first upload, or when a short gap doesn't matter. Code that replaces the resume inside the app (for example an admin uploader) should call `replaceResume` from [`src/lib/resume.ts`](src/lib/resume.ts) and then `revalidateTag('resume', 'max')`, so the new file is served right away.
+To replace it, run `yarn resume:upload path/to/resume.pdf`. The script uploads the new file, then deletes the older ones. Add `--keep` to keep the older files so you can switch between them in `/admin` (a specific resume chosen there stays active until you pick the new one or "Newest upload"). The script runs outside Next.js and can't clear that cache, so for up to an hour `/resume` may still redirect to the deleted file. Use it for the first upload, or when a short gap doesn't matter. Code that replaces the resume inside the app (for example an admin uploader) should call `replaceResume` from [`src/lib/resume.ts`](src/lib/resume.ts) and then `revalidateTag(RESUME_CACHE_TAG, 'max')`, so the new file is served right away.
 
 ## Admin
 
@@ -182,7 +182,7 @@ To replace it, run `yarn resume:upload path/to/resume.pdf`. The script uploads t
 - **Storage**: one JSON document under the Redis key `portfolio:settings` (`{ theme, resume: { active }, updatedAt }`), read and written only by [`src/lib/admin/settings.ts`](src/lib/admin/settings.ts). Stored values are validated on read, and an invalid or missing field falls back to its default.
 - **Sessions**: signing in sets an HS256-signed, `HttpOnly`, `SameSite=Lax` cookie scoped to `/admin` (`Secure` in production) that expires after 8 hours. There is no server-side session store, so changing `SESSION_SECRET` signs every session out.
 - **Authorization**: each admin page and Server Action checks the session on the server (`requireAdmin`). There is no middleware-only protection.
-- **Validation**: the theme must be a key of `THEMES` and the resume a file that currently exists under the Blob `resume/` prefix; nothing else is accepted or stored.
+- **Validation**: the theme must be a key of `THEMES` and the resume a file that currently exists under the Blob `portfolio/` prefix; nothing else is accepted or stored.
 - **Brute force**: 5 failed sign-ins from one IP lock it out for 15 minutes (tracked in Redis). If Redis is configured but unreachable, sign-in fails closed.
 - **CSRF**: mutations are Server Actions, which Next.js only accepts as same-origin POST requests.
 - **Failure handling**: when Redis is unavailable the public site renders with the defaults (`SITE_THEME`, newest resume), and `/admin` shows the problem and disables saving.

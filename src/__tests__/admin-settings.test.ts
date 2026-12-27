@@ -1,12 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { parseStoredSettings, validateSettingsInput, type PortfolioSettings } from '../lib/admin/settings-schema.ts'
+import { RESUME_PREFIX } from '../lib/resume.ts'
 
 const DEFAULTS: PortfolioSettings = { theme: 'midnight', resume: { active: null }, updatedAt: null }
-const RESUMES = ['resume/cv-2026-AbC123.pdf', 'resume/cv-2025-XyZ789.pdf']
+const RESUMES = [`${RESUME_PREFIX}cv-2026-AbC123.pdf`, `${RESUME_PREFIX}cv-2025-XyZ789.pdf`]
 
 test('reads valid stored settings', () => {
-  const stored = { theme: 'amber', resume: { active: 'resume/cv-2026-AbC123.pdf' }, updatedAt: '2026-10-04T00:00:00.000Z' }
+  const stored = { theme: 'amber', resume: { active: RESUMES[0] }, updatedAt: '2026-10-04T00:00:00.000Z' }
   assert.deepEqual(parseStoredSettings(stored, DEFAULTS), stored)
 })
 
