@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { fullName, profile } from '@/src/content/profile'
 import ButtonLink from '@/src/components/ui/ButtonLink'
 import Container from '@/src/components/ui/Container'
+import Logo from '@/src/components/ui/Logo'
 import { trackingAttributes } from '@/src/lib/analytics'
 import NavLinks from './NavLinks'
 import MobileMenu from './MobileMenu'
@@ -12,9 +13,12 @@ export default function SiteHeader() {
   return (
     <HeaderShell>
       <Container className="flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="group flex items-baseline gap-2 rounded-sm" {...trackingAttributes({ name: 'nav_click', data: { item: 'home', location: 'header' } })}>
-          <span className="text-ui font-medium tracking-tight">{fullName}</span>
-          <span className="hidden text-sm text-faint transition-colors group-hover:text-accent lg:inline">{profile.role}</span>
+        <Link href="/" className="group flex items-center gap-2.5 rounded-sm" {...trackingAttributes({ name: 'nav_click', data: { item: 'home', location: 'header' } })}>
+          <Logo className="h-8 w-auto shrink-0" />
+          <span className="flex items-baseline gap-2">
+            <span className="text-ui font-medium tracking-tight">{fullName}</span>
+            <span className="hidden text-sm text-faint transition-colors group-hover:text-accent lg:inline">{profile.role}</span>
+          </span>
         </Link>
 
         <nav aria-label="Primary" className="hidden md:block">

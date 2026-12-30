@@ -1,3 +1,4 @@
+import Logo from '@/src/components/ui/Logo'
 import type { ResolvedTheme } from '@/src/lib/theme'
 import { toHex } from '@/src/utils/color'
 
@@ -31,8 +32,9 @@ export default function OgCard({ theme, eyebrow, title, description, footer }: O
     >
       <div style={{ display: 'flex', height: 8, backgroundImage: `linear-gradient(90deg, ${spectrum.join(', ')})` }} />
       <div style={{ display: 'flex', flex: 1, flexDirection: 'column', justifyContent: 'space-between', padding: '64px 80px 72px' }}>
-        <div style={{ display: 'flex', fontSize: 28, fontWeight: 500, color: accent }}>
-          {eyebrow}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', fontSize: 28, fontWeight: 500, color: accent }}>
+          <span>{eyebrow}</span>
+          <Logo width={86} height={96} />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 88, fontWeight: 600, letterSpacing: -2, lineHeight: 1.05 }}>{title}</div>

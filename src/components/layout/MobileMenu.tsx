@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react'
 import IconBuilder from '@/src/helpers/IconBuilder'
 import { fullName, profile, socialLinks } from '@/src/content/profile'
 import { buttonStyles } from '@/src/components/ui/button'
+import Logo from '@/src/components/ui/Logo'
 import { track, trackingAttributes } from '@/src/lib/analytics'
 import NavLinks from './NavLinks'
 
@@ -53,9 +54,12 @@ export default function MobileMenu() {
         className="sheet m-0 ml-auto h-dvh max-h-dvh w-full max-w-sm bg-canvas p-0 text-fg open:flex open:flex-col md:hidden"
       >
         <div className="flex h-16 items-center justify-between border-b border-line px-4">
-          <div className="flex min-w-0 flex-col">
-            <span className="truncate text-ui font-medium tracking-tight">{fullName}</span>
-            <span className="truncate text-xs text-faint">{profile.role}</span>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Logo className="h-8 w-auto shrink-0" />
+            <div className="flex min-w-0 flex-col">
+              <span className="truncate text-ui font-medium tracking-tight">{fullName}</span>
+              <span className="truncate text-xs text-faint">{profile.role}</span>
+            </div>
           </div>
           <button
             type="button"

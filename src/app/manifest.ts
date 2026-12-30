@@ -20,7 +20,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     categories: ['portfolio', 'developer'],
     icons: ICON_SIZES.flatMap((sizes) => [
       { src: `/images/manifest-${sizes}.png`, sizes, type: 'image/png', purpose: 'any' as const },
-      { src: `/images/manifest-${sizes}.png`, sizes, type: 'image/png', purpose: 'maskable' as const },
+      { src: `/images/manifest-maskable-${sizes}.png`, sizes, type: 'image/png', purpose: 'maskable' as const },
     ]),
   }
 }

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import IconBuilder from '@/src/helpers/IconBuilder'
 import Container from '@/src/components/ui/Container'
+import Logo from '@/src/components/ui/Logo'
 import { fullName, profile, socialLinks } from '@/src/content/profile'
 import { FOOTER_LINKS } from '@/src/lib/constants'
 import { trackingAttributes } from '@/src/lib/analytics'
@@ -11,6 +12,7 @@ export default function SiteFooter() {
       <div aria-hidden="true" className="spectrum-rule h-[3px]" />
       <Container className="grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
+          <Logo className="mb-4 h-14 w-auto" />
           <p className="text-xl font-semibold tracking-tight">{fullName}</p>
           <p className="mt-3 max-w-md text-sm text-muted">
             {profile.role}, {profile.specialty.toLowerCase()}. Reliable web applications, from APIs and integrations to responsive interfaces, built with security in mind.

@@ -92,7 +92,7 @@ Open [http://localhost:3000](http://localhost:3000).
 .
 ├── assets/images/          # Images imported by the content files
 ├── scripts/                # One-off tasks, such as uploading the resume
-├── public/                 # Static files: OG image, manifest icons
+├── public/                 # Static files: logo, favicon and manifest icons
 └── src/
     ├── app/                # App Router routes
     │   ├── page.tsx        # Home page
@@ -105,7 +105,7 @@ Open [http://localhost:3000](http://localhost:3000).
     │   └── globals.css     # Tailwind token mapping, type scale, base styles
     ├── content/            # All site content and its domain types (types.ts)
     ├── components/
-    │   ├── ui/             # Container, Section, PageHeader, ButtonLink, ArrowLink, Tag, Eyebrow
+    │   ├── ui/             # Logo, Container, Section, PageHeader, ButtonLink, ArrowLink, Tag, Eyebrow
     │   ├── layout/         # SiteHeader, MobileMenu, NavLinks, ThemeToggle, SiteFooter
     │   ├── home/           # One component per home section
     │   ├── projects/  experience/  writing/  credentials/  contact/
